@@ -1,0 +1,14 @@
+id,start,stop,label,color
+spark,0,60,Spark,COLOR_02
+coals,60,144,Charcoal,COLOR_02
+skewer,144,216,Skewer,COLOR_01
+drip,216,336,Flare,COLOR_01
+turn,336,480,Turn,COLOR_01
+heat,480,624,Heat ribbons,COLOR_02
+salt,624,714,Salt,COLOR_03
+onion,714,768,Onion,COLOR_03
+cut,768,960,Knife,COLOR_05
+tongs,960,1015,Tongs,COLOR_05
+plate,1015,1152,Lavash,COLOR_04
+chrome,1152,1296,Chrome,COLOR_06
+hero,1296,1440,Hero,COLOR_04

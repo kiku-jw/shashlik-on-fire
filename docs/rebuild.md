@@ -66,7 +66,9 @@ python3.12 -m venv .venv
 ffmpeg -n -framerate 48 -start_number 0 -i build/full/f%04d.jpg -i local/mix.wav \
   -vf 'scale=1920:1080:flags=lanczos:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,setsar=1' \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -t 30 \
-  -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le local/master.mov
+  -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le \
+  -bsf:v prores_metadata=color_primaries=bt709:color_trc=bt709:colorspace=bt709 \
+  -movflags +faststart+write_colr -c:a pcm_s24le local/master.mov
 cp -n local/mix.wav local/master.wav
 .venv/bin/python tools/takes.py --studio
 "$BLENDER" --background --factory-startup --app-template Video_Editing \

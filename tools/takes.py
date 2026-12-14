@@ -21,7 +21,17 @@ def encode(name, start, stop, studio):
     dest.parent.mkdir(parents=True, exist_ok=True)
     video_filter = "scale=1920:1080:flags=lanczos:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,setsar=1"
     options = (
-        ["-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le"]
+        [
+            "-c:v",
+            "prores_ks",
+            "-profile:v",
+            "3",
+            "-pix_fmt",
+            "yuv422p10le",
+            # ProRes decoders also read the colour tags in each picture header.
+            "-bsf:v",
+            "prores_metadata=color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+        ]
         if studio
         else [
             "-c:v",
@@ -79,7 +89,7 @@ def encode(name, start, stop, studio):
             "-video_track_timescale",
             "48000",
             "-movflags",
-            "+faststart",
+            "+faststart+write_colr" if studio else "+faststart",
             str(dest),
         ],
         check=True,
